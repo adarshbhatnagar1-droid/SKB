@@ -1,0 +1,137 @@
+{
+  "entities": {
+    "SchoolInfo": {
+      "title": "School Information",
+      "description": "General details about the school",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "School name" },
+        "address": { "type": "string", "description": "School address" },
+        "mission": { "type": "string", "description": "School mission statement" },
+        "vision": { "type": "string", "description": "School vision statement" },
+        "stats": {
+          "type": "object",
+          "properties": {
+            "students": { "type": "string" },
+            "teachers": { "type": "string" },
+            "classrooms": { "type": "string" },
+            "awards": { "type": "string" }
+          }
+        }
+      },
+      "required": ["name", "address"]
+    },
+    "Teacher": {
+      "title": "Faculty Member",
+      "description": "Details of a teacher or staff member",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "dept": { "type": "string" },
+        "image": { "type": "string", "format": "url" },
+        "bio": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "linkedin": { "type": "string", "format": "url" }
+      },
+      "required": ["name", "role", "dept"]
+    },
+    "StudentStats": {
+      "title": "Student Statistics",
+      "description": "Enrollment and demographic data",
+      "type": "object",
+      "properties": {
+        "enrollmentByGrade": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "grade": { "type": "string" },
+              "students": { "type": "number" }
+            }
+          }
+        },
+        "categoryDistribution": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "value": { "type": "number" }
+            }
+          }
+        },
+        "casteDistribution": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "value": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "PerformanceReport": {
+      "title": "Performance Report",
+      "description": "Annual academic or institutional report",
+      "type": "object",
+      "properties": {
+        "year": { "type": "string" },
+        "title": { "type": "string" },
+        "status": { "type": "string", "enum": ["Published", "Archived"] },
+        "date": { "type": "string", "format": "date-time" },
+        "fileUrl": { "type": "string", "format": "url" }
+      },
+      "required": ["year", "title", "status"]
+    },
+    "TC": {
+      "title": "Transfer Certificate",
+      "description": "Issued transfer certificate details",
+      "type": "object",
+      "properties": {
+        "tcNumber": { "type": "string" },
+        "studentName": { "type": "string" },
+        "fatherName": { "type": "string" },
+        "issueDate": { "type": "string", "format": "date-time" },
+        "reason": { "type": "string" },
+        "fileUrl": { "type": "string", "format": "url" }
+      },
+      "required": ["tcNumber", "studentName", "issueDate"]
+    },
+    "GalleryImage": {
+      "title": "Gallery Image",
+      "description": "Photo for the school gallery",
+      "type": "object",
+      "properties": {
+        "url": { "type": "string", "format": "url" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["url", "title", "category"]
+    },
+    "User": {
+      "title": "User Profile",
+      "description": "Admin user profile",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["admin", "editor"] },
+        "displayName": { "type": "string" }
+      },
+      "required": ["uid", "email", "role"]
+    }
+  },
+  "firestore": {
+    "/schoolInfo/main": { "schema": "SchoolInfo", "description": "Main school information" },
+    "/teachers/{teacherId}": { "schema": "Teacher", "description": "Faculty members collection" },
+    "/studentStats/main": { "schema": "StudentStats", "description": "Enrollment analytics" },
+    "/reports/{reportId}": { "schema": "PerformanceReport", "description": "Academic reports collection" },
+    "/tcs/{tcId}": { "schema": "TC", "description": "Transfer certificates collection" },
+    "/gallery/{imageId}": { "schema": "GalleryImage", "description": "Photo gallery collection" },
+    "/users/{userId}": { "schema": "User", "description": "Admin users collection" }
+  }
+}
